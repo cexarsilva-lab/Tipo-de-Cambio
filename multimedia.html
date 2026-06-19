@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multimedia| Diseño Web</title>
+     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+             /* IMAGEN DE FONDO */
+            background-image: url(Imagenes/Fondo.jpg.jpg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            
+        }
+
+        nav {
+            background-color: #333;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: rgba(255, 255, 255, 0.06);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+          
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .media-item {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .media-item:hover {
+            transform: scale(1.03);
+        }
+
+        img, video {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #333;
+            color: white;
+            margin-top: 2rem;
+        }
+
+        button {
+            background-color: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="index.html"> Inicio</a></li>
+        <li><a href="multimedia.html">Multimedia</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+    </ul>
+</nav>
+<div class="container">
+    <h1>🎬 Galería Multimedia</h1>
+
+    <div class="gallery">
+        <div class="media-item">
+            <h3>Imagen 1 - Tipo de Cambio BCB</h3>
+            <img src="Imagenes/BCB_Tipo_de_Cambio.jpg" alt="Tipo de Cambio BCB">
+            <button onclick="alert('¡Hermosa imagen!')">Me gusta</button>
+        </div>
+
+        <div class="media-item">
+            <h3>Imagen 2 - Cotización Otras Monedas</h3>
+            <img src="Imagenes/Cotización.jpg" alt="Cotización">
+            <button onclick="alert('Atardecer increíble 🌅')">Me gusta</button>
+        </div>
+
+        <div class="media-item">
+            <h3>🎥 Video de muestra</h3>
+            <video controls>
+                <source src="Imagenes/Video.mp4.mp4" type="video/mp4">
+                Tu navegador no soporta video.
+            </video>
+            <button onclick="reproducirVideo()">Reproducir video</button>
+        </div>
+
+        <div class="media-item">
+            <h3>🎵 Audio relajante</h3>
+            <audio controls>
+                <source src="Imagenes/Musica.mp3.mp3" type="audio/mpeg">
+                Tu navegador no soporta audio.
+            </audio>
+            <button onclick="alert('Música activada 🎶')">Activar sonido</button>
+        </div>
+        
+        <a href="https://www.bcb.gob.bo/" target="_blank">
+        <button>Visitar Pagina del BCB</button>
+        </a>
+    </div>
+</div>
+
+
+<footer>
+    <p>&copy; 2026 - Pagina Conversión de Monedas - Silva Cesar</p>
+</footer>
+
+<script>
+    function reproducirVideo() {
+        alert("Video listo para reproducirse 🎬");
+    }
+</script>
+
+</body>
+</html>
+
+

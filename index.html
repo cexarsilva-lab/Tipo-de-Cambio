@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Tipo de Cambio Bolivia</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e2e8f0;
+            color: #e2e8f0;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            
+             /* IMAGEN DE FONDO */
+            background-image: url(Imagenes/Fondo.jpg.jpg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #667eea;
+            transform: scale(1.05);
+        }
+
+
+                /* IMAGEN DE CABECERA */
+        .header-image {
+            width: 50%;
+            max-width: 550px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #334155;
+        }
+
+        .header-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 30px 25px;
+            max-width: 550px;
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid #334155;
+        }
+
+        label {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+
+        input {
+            padding: 12px 16px;
+            width: 100%;
+            border-radius: 40px;
+            border: none;
+            background: #0f172a;
+            color: #f1f5f9;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: 2px solid #334155;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            outline: 2px solid #38bdf8;
+            background: #1a253b;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 40px;
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 18px;
+            width: 100%;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        button:hover {
+            background: #7dd3fc;
+            transform: scale(1.01);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .result {
+            background: #0f172a;
+            padding: 16px 14px;
+            border-radius: 18px;
+            margin-top: 20px;
+            border-left: 4px solid #38bdf8;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .result h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            letter-spacing: 0.3px;
+            border-bottom: 1px dashed #334155;
+            padding-bottom: 6px;
+        }
+
+        .moneda-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 12px;
+            margin: 6px 0;
+        }
+
+        .moneda-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px dotted #1e293b;
+        }
+
+        .moneda-item .codigo {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .moneda-item .valor {
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .moneda-item .destacado {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        .oficial {
+            color: #4ade80;
+        }
+
+        .referencial {
+            color: #fbbf24;
+        }
+
+        .paralelo {
+            color: #f87171;
+        }
+
+        .badge {
+            background: #1e293b;
+            color: #94a3b8;
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 40px;
+            margin-left: 6px;
+        }
+
+        .actualizacion-manual {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 12px;
+            text-align: center;
+            border-top: 1px solid #1e293b;
+            padding-top: 12px;
+        }
+
+        .footer-note {
+            margin-top: 16px;
+            font-size: 0.75rem;
+            color: #475569;
+        }
+
+        .destacado-fondo {
+            background: #1a253b;
+            border-radius: 8px;
+            padding: 6px 10px;
+            margin: 4px 0;
+        }
+
+        .tc-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 8px 0;
+        }
+
+        .tc-item {
+            background: #1a253b;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .tc-item .label {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .tc-item .value {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .tc-item .oficial .value {
+            color: #4ade80;
+        }
+
+        .tc-item .referencial .value {
+            color: #fbbf24;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .moneda-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tc-box {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="index.html">🏠 Inicio</a></li>
+        <li><a href="multimedia.html">🎬 Multimedia</a></li>
+        <li><a href="nosotros.html">👥 Nosotros</a></li>
+    </ul>
+</nav>
+
+        <!-- IMAGEN DE CABECERA -->
+    <div class="header-image">
+        <img src="Imagenes/Logo.jpg.jpg" alt="Tipo de Cambio Bolivia">
+    </div>
+
+    <h1>💱 Simulador de Tipo de Cambio</h1>
+
+    <div class="container">
+        <label for="monto">Ingrese monto en Bolivianos (BOB)</label>
+        <input type="number" id="monto" placeholder="Ej: 1000" step="0.01" min="0" value="1000">
+
+        <button onclick="calcular()">Calcular conversión</button>
+
+        <!-- TIPOS DE CAMBIO DÓLAR -->
+        <div class="result" id="tiposCambio">
+            <h3>💵 Tipos de Cambio</h3>
+            <div class="tc-box">
+                <div class="tc-item oficial">
+                    <div class="label">🇺🇸 Dólar Oficial</div>
+                    <div class="value" id="dolarOficial">6.96 BOB</div>
+                </div>
+                <div class="tc-item referencial">
+                    <div class="label">📈 Dólar Referencial</div>
+                    <div class="value" id="dolarReferencial">10.02 BOB</div>
+                </div>
+            </div>
+            <div class="tc-box">
+                <div class="tc-item oficial">
+                    <div class="label">EU EUR</div>
+                    <div class="value" id="EUR">7.96 BOB</div>
+                </div>
+                <div class="tc-item referencial">
+                    <div class="label">AR ARS</div>
+                    <div class="value" id="ARS">0.004 BOB</div>
+                </div>
+            </div>
+            <div class="tc-box">
+                <div class="tc-item oficial">
+                    <div class="label">BR BRL</div>
+                    <div class="value" id="BRL">1.34 BOB</div>
+                </div>
+                <div class="tc-item referencial">
+                    <div class="label">CL CLP</div>
+                    <div class="value" id="CLP">0.007 BOB</div>
+                </div>
+            </div>
+            <div class="tc-box">
+                <div class="tc-item oficial">
+                    <div class="label">PE PEN</div>
+                    <div class="value" id="PEN">2.02 BOB</div>
+                </div>
+            </div>
+            <div style="font-size:0.7rem; color:#64748b; text-align:center; margin-top:6px;">
+        
+            </div>
+        </div>
+
+        <!-- CONVERSIÓN ACTUAL -->
+        <div class="result" id="actual">
+            <h3>💰 Conversión Actual</h3>
+            <div id="conversionActual">
+                <div class="moneda-grid">
+                    <div class="moneda-item"><span class="codigo">🇺🇸 USD (Oficial)</span><span class="valor oficial" id="usd-oficial">--</span></div>
+                    <div class="moneda-item"><span class="codigo">📈 USD (Referencial)</span><span class="valor referencial" id="usd-referencial">--</span></div>
+                    <div class="moneda-item"><span class="codigo">🇪🇺 EUR</span><span class="valor" id="eur-valor">--</span></div>
+                    <div class="moneda-item"><span class="codigo">🇦🇷 ARS</span><span class="valor" id="ars-valor">--</span></div>
+                    <div class="moneda-item"><span class="codigo">🇧🇷 BRL</span><span class="valor" id="brl-valor">--</span></div>
+                    <div class="moneda-item"><span class="codigo">🇨🇱 CLP</span><span class="valor" id="clp-valor">--</span></div>
+                    <div class="moneda-item"><span class="codigo">🇵🇪 PEN</span><span class="valor" id="pen-valor">--</span></div>
+                </div>
+            </div>
+            <div class="actualizacion-manual">
+                
+            </div>
+        </div>
+
+        <!-- PREDICCIÓN -->
+        <div class="result" id="prediccion">
+            <h3>🔮 Predicción (tendencia para el siguiente mes)</h3>
+            <div id="contenidoPrediccion">
+                <div class="moneda-grid">
+                    <div class="moneda-item"><span class="codigo">USD (Oficial)</span><span class="valor" id="pred-usd-oficial">--</span></div>
+                    <div class="moneda-item"><span class="codigo">USD (Referencial)</span><span class="valor" id="pred-usd-referencial">--</span></div>
+                    <div class="moneda-item"><span class="codigo">EUR</span><span class="valor" id="pred-eur">--</span></div>
+                    <div class="moneda-item"><span class="codigo">ARS</span><span class="valor" id="pred-ars">--</span></div>
+                    <div class="moneda-item"><span class="codigo">BRL</span><span class="valor" id="pred-brl">--</span></div>
+                    <div class="moneda-item"><span class="codigo">CLP</span><span class="valor" id="pred-clp">--</span></div>
+                    <div class="moneda-item"><span class="codigo">PEN</span><span class="valor" id="pred-pen">--</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIFERENCIA -->
+        <div class="result" id="ganancia">
+            <h3>📈 Diferencia estimada</h3>
+            <div id="contenidoGanancia">
+                <div class="moneda-grid">
+                    <div class="moneda-item"><span class="codigo">USD (Oficial)</span><span class="valor" id="dif-usd-oficial">--</span></div>
+                    <div class="moneda-item"><span class="codigo">USD (Referencial)</span><span class="valor" id="dif-usd-referencial">--</span></div>
+                    <div class="moneda-item"><span class="codigo">EUR</span><span class="valor" id="dif-eur">--</span></div>
+                    <div class="moneda-item"><span class="codigo">ARS</span><span class="valor" id="dif-ars">--</span></div>
+                    <div class="moneda-item"><span class="codigo">BRL</span><span class="valor" id="dif-brl">--</span></div>
+                    <div class="moneda-item"><span class="codigo">CLP</span><span class="valor" id="dif-clp">--</span></div>
+                    <div class="moneda-item"><span class="codigo">PEN</span><span class="valor" id="dif-pen">--</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            
+    </div>
+
+    <footer>
+    <p>&copy; 2026 - Pagina Conversión de Monedas - Silva Cesar</p>
+    </footer>
+
+    <script>
+        // =====================================================
+        // 🔹 TIPOS DE CAMBIO (ACTUALIZAR MANUALMENTE)
+        // =====================================================
+        
+        // 🔴 DÓLAR OFICIAL (fijo - BCB)
+        const DOLAR_OFICIAL = 6.96;  // 1 USD = 6.96 BOB
+        
+        // 🔴 DÓLAR REFERENCIAL (cambia constantemente)
+        // ¡ACTUALIZA ESTE VALOR SEGÚN EL MERCADO!
+        const DOLAR_REFERENCIAL = 10.02;  // 1 USD = 10.02 BOB (actualizar frecuentemente)
+        
+        // Otras monedas (1 BOB = X moneda)
+        const TASAS = {
+            EUR: 0.12559043,    // 1 BOB =  EUR (7.96 BOB = 1 EUR)
+            ARS: 209.205021,    // 1 BOB =  ARS (0.004 BOB = 1 ARS)
+            BRL: 0.74108109,    // 1 BOB =  BRL (1.34 BOB = 1 BRL)
+            CLP: 129.032258,   // 1 BOB =  CLP (0.007 BOB = 1 CLP)
+            PEN: 0.49310394     // 1 BOB = PEN (2.02 BOB = 1 PEN)
+        };
+
+        // 🔹 PREDICCIÓN (tendencia futura estimada)
+        const PREDICCION = {
+            USD_OFICIAL: 0.14367816,    
+            USD_REFERENCIAL: 0.09925558, 
+            EUR: 0.12594324,    
+            ARS: 212.539851,   
+            BRL: 0.7472222,   
+            CLP: 127.469726,   
+            PEN: 0.483476     
+        };
+
+        // =====================================================
+        // FUNCIÓN PRINCIPAL
+        // =====================================================
+        function calcular() {
+            const montoInput = document.getElementById('monto');
+            let bs = parseFloat(montoInput.value);
+
+            if (isNaN(bs) || bs <= 0) {
+                alert('Por favor, ingrese un monto válido mayor que 0.');
+                return;
+            }
+
+            // Mostrar tipos de cambio del dólar
+            document.getElementById('dolarOficial').textContent = `${DOLAR_OFICIAL.toFixed(2)} BOB`;
+            document.getElementById('dolarReferencial').textContent = `${DOLAR_REFERENCIAL.toFixed(2)} BOB`;
+
+            // Calcular tasas para USD oficial y referencial
+            const tasaUSD_Oficial = 1 / DOLAR_OFICIAL;  // 1 BOB = X USD
+            const tasaUSD_Referencial = 1 / DOLAR_REFERENCIAL;  // 1 BOB = X USD
+
+            // --- CONVERSIÓN ACTUAL ---
+            // USD Oficial
+            document.getElementById('usd-oficial').textContent = (bs * tasaUSD_Oficial).toFixed(2);
+            // USD Referencial
+            document.getElementById('usd-referencial').textContent = (bs * tasaUSD_Referencial).toFixed(2);
+            
+            // Otras monedas
+            const monedas = ['EUR', 'ARS', 'BRL', 'CLP', 'PEN'];
+            for (let moneda of monedas) {
+                const valor = bs * TASAS[moneda];
+                const elemento = document.getElementById(`${moneda.toLowerCase()}-valor`);
+                if (elemento) {
+                    elemento.textContent = valor.toFixed(2);
+                }
+            }
+
+            // --- PREDICCIÓN ---
+            // USD Oficial
+            document.getElementById('pred-usd-oficial').textContent = (bs * PREDICCION.USD_OFICIAL).toFixed(2);
+            // USD Referencial
+            document.getElementById('pred-usd-referencial').textContent = (bs * PREDICCION.USD_REFERENCIAL).toFixed(2);
+            
+            // Otras monedas
+            for (let moneda of monedas) {
+                const valorPred = bs * PREDICCION[moneda];
+                const elemento = document.getElementById(`pred-${moneda.toLowerCase()}`);
+                if (elemento) {
+                    elemento.textContent = valorPred.toFixed(2);
+                }
+            }
+
+            // --- DIFERENCIA (ganancia/pérdida) ---
+            // USD Oficial
+            const actualUSD_Oficial = bs * tasaUSD_Oficial;
+            const predUSD_Oficial = bs * PREDICCION.USD_OFICIAL;
+            const difUSD_Oficial = predUSD_Oficial - actualUSD_Oficial;
+            const porcUSD_Oficial = ((difUSD_Oficial / actualUSD_Oficial) * 100);
+            const signoUSD_Oficial = difUSD_Oficial >= 0 ? '+' : '';
+            const claseUSD_Oficial = difUSD_Oficial >= 0 ? 'ganancia' : 'perdida';
+            document.getElementById('dif-usd-oficial').innerHTML = `<span class="${claseUSD_Oficial}">${signoUSD_Oficial}${difUSD_Oficial.toFixed(2)} (${signoUSD_Oficial}${porcUSD_Oficial.toFixed(1)}%)</span>`;
+
+            // USD Referencial
+            const actualUSD_Referencial = bs * tasaUSD_Referencial;
+            const predUSD_Referencial = bs * PREDICCION.USD_REFERENCIAL;
+            const difUSD_Referencial = predUSD_Referencial - actualUSD_Referencial;
+            const porcUSD_Referencial = ((difUSD_Referencial / actualUSD_Referencial) * 100);
+            const signoUSD_Referencial = difUSD_Referencial >= 0 ? '+' : '';
+            const claseUSD_Referencial = difUSD_Referencial >= 0 ? 'ganancia' : 'perdida';
+            document.getElementById('dif-usd-referencial').innerHTML = `<span class="${claseUSD_Referencial}">${signoUSD_Referencial}${difUSD_Referencial.toFixed(2)} (${signoUSD_Referencial}${porcUSD_Referencial.toFixed(1)}%)</span>`;
+
+            // Otras monedas
+            for (let moneda of monedas) {
+                const valorActual = bs * TASAS[moneda];
+                const valorPred = bs * PREDICCION[moneda];
+                const diferencia = valorPred - valorActual;
+                const porcentaje = ((diferencia / valorActual) * 100);
+                
+                const elemento = document.getElementById(`dif-${moneda.toLowerCase()}`);
+                if (elemento) {
+                    const signo = diferencia >= 0 ? '+' : '';
+                    const clase = diferencia >= 0 ? 'ganancia' : 'perdida';
+                    elemento.innerHTML = `<span class="${clase}">${signo}${diferencia.toFixed(2)} (${signo}${porcentaje.toFixed(1)}%)</span>`;
+                }
+            }
+        }
+
+        // =====================================================
+        // EJECUTAR AL CARGAR LA PÁGINA
+        // =====================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('monto').value = '1000';
+            calcular();
+        });
+
+        // Enter para calcular
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('monto');
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    calcular();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
